@@ -23,19 +23,20 @@ export default function Home() {
       )}
 
       {hasPlayed && (
-        <section className="flex h-[calc(100vh-8rem)] flex-col items-center justify-center text-center p-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-white overflow-hidden">
+        <section className="page-section flex flex-col items-center justify-center text-center">
           <img
             src="/AUXPOINTS.png"
             alt="Logo aux points"
-            className="mb-8 w-48 sm:w-56 md:w-64 mx-auto block"
+            className="mb-6 block w-40 sm:mb-8 sm:w-56 md:w-64"
           />
 
-          <p>
-            aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,<br />
-            voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
+          <p className="max-w-3xl text-base leading-relaxed sm:text-lg md:text-xl">
+            aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,
+            <br className="hidden sm:block" /> voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
           </p>
         </section>
       )}
     </>
   );
 }
+
