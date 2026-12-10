@@ -1,9 +1,16 @@
 "use client";
 import { useState } from "react";
 import Link from 'next/link';
+import { useAnimation } from "./components/AnimationContext";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { setHasPlayed } = useAnimation();
+
+  const skipIntro = () => {
+    setHasPlayed(true);
+    setOpen(false);
+  };
 
   const links = [
     { href: "/", text: "Accueil" },
@@ -18,14 +25,14 @@ export default function Header() {
   return (
     <header className="relative z-50 bg-black text-white">
       <div className="flex justify-between items-center p-6">
-        <Link href="/" className="text-2xl font-bold">
+        <Link href="/" className="brand-mark text-2xl font-bold" onClick={skipIntro}>
           Aux points
         </Link>
 
         {/* Nav desktop */}
         <nav className="hidden md:flex space-x-6">
           {links.map((link) => (
-            <Link key={link.text} href={link.href} className="hover:underline">
+            <Link key={link.text} href={link.href} className="hover:underline" onClick={skipIntro}>
               {link.text}
             </Link>
           ))}
@@ -54,7 +61,7 @@ export default function Header() {
             key={link.text}
             href={link.href}
             className="hover:underline"
-            onClick={() => setOpen(false)}
+            onClick={skipIntro}
           >
             {link.text}
           </Link>
@@ -71,3 +78,4 @@ export default function Header() {
     </header>
   );
 }
+
