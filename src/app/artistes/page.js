@@ -17,7 +17,7 @@ export default function artistes() {
           Jean Van- 
         </p>   
         <p className="mb-8">
-          Nous remercions sincèrement toutes les participantes et tous les participants pour leur présence et leur contribution artistique qui collaborent à l'émergence de ce projet multidisciplinaire.    
+          Nous remercions sincèrement toutes les participantes et tous les participants pour leur présence et leur contribution artistique qui collaborent à l’émergence de ce projet multidisciplinaire.    
         </p>     
       </div>
     </section>
