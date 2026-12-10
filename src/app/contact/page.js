@@ -59,7 +59,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="flex-1 overflow-y-auto bg-black py-12">
+    <section className="page-section">
       <div className="page-copy mx-auto w-full max-w-2xl">
         <h1>Nous contacter</h1>
         <p className="mb-8">Une question, une idée ou une proposition? Écrivez-nous.</p>
