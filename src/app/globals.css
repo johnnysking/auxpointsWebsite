@@ -70,8 +70,22 @@ body {
 @media (max-width: 639px) {
   .intro-cinema__frame {
     aspect-ratio: 4 / 5;
+    background: #080808;
+    box-shadow: inset 0 0 4rem rgba(0, 0, 0, 0.95), 0 0 1.5rem rgba(255, 255, 255, 0.04);
     max-height: calc(100dvh - 7rem);
+    overflow: hidden;
     width: calc(100vw - 1.5rem);
+  }
+
+  .intro-cinema__frame::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.075) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 28%, rgba(0, 0, 0, 0.88) 100%);
+    opacity: 1;
+  }
+
+  .intro-cinema__frame::after {
+    opacity: 0.17;
   }
 
   .intro-cinema__title {
