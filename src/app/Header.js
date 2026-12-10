@@ -16,7 +16,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="relative bg-black text-white">
+    <header className="relative z-50 bg-black text-white">
       <div className="flex justify-between items-center p-6">
         <Link href="/" className="text-2xl font-bold">
           Aux points
