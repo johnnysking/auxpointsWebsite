@@ -66,6 +66,25 @@ body {
   text-shadow: 0.04em 0.04em 0 rgba(255, 255, 255, 0.18), -0.025em -0.025em 0 rgba(255, 255, 255, 0.1);
 }
 
+@media (max-width: 639px) {
+  .intro-cinema__frame {
+    aspect-ratio: 4 / 5;
+    max-height: calc(100dvh - 7rem);
+    width: calc(100vw - 1.5rem);
+  }
+
+  .intro-cinema__title {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+    letter-spacing: 0.02em;
+    padding: 1.5rem;
+  }
+
+  .intro-cinema__skip {
+    bottom: 0.6rem;
+    right: 0.6rem;
+  }
+}
+
 .intro-cinema__skip {
   background: transparent;
   border: 0;
@@ -100,6 +119,27 @@ body {
   left: 0;
   position: absolute;
   width: 100%;
+}
+
+.page-copy {
+  color: white;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+  max-width: 46rem;
+  padding: 2rem;
+  text-align: left;
+}
+
+.page-copy h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.page-copy p + p {
+  margin-top: 1.5rem;
 }
 
 .brand-mark::before {
