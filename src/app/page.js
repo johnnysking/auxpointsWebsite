@@ -32,7 +32,7 @@ export default function Home() {
 
           <p>
             aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,<br />
-            voué à l'exploration ainsi qu'à la rencontre artistique et culturelle.
+            voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
           </p>
         </section>
       )}
