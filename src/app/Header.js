@@ -23,14 +23,14 @@ export default function Header() {
   ];
 
   return (
-    <header className="relative z-50 shrink-0 bg-black text-white">
-      <div className="flex items-center justify-between px-4 py-5 sm:px-6">
-        <Link href="/" className="brand-mark text-xl font-bold sm:text-2xl" onClick={handleNavigation}>
+    <header className="relative z-50 bg-black text-white">
+      <div className="flex justify-between items-center p-6">
+        <Link href="/" className="brand-mark text-2xl font-bold" onClick={handleNavigation}>
           Aux points
         </Link>
 
         {/* Nav desktop */}
-        <nav className="hidden lg:flex items-center gap-5 text-sm xl:gap-6 xl:text-base">
+        <nav className="hidden md:flex space-x-6">
           {links.map((link) => (
             <Link key={link.text} href={link.href} className="hover:underline" onClick={handleNavigation}>
               {link.text}
@@ -40,9 +40,9 @@ export default function Header() {
 
         {/* Hamburger mobile */}
         <button
-          className="flex flex-col gap-1 p-1 lg:hidden"
+          className="md:hidden flex flex-col gap-1"
           onClick={() => setOpen(!open)}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label="Toggle menu"
         >
           <span className="w-6 h-0.5 bg-white block"></span>
           <span className="w-6 h-0.5 bg-white block"></span>
@@ -52,7 +52,7 @@ export default function Header() {
 
       {/* Drawer mobile */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] flex-col gap-5 border-l border-white/20 bg-black px-7 py-8 text-lg transition-transform duration-300 lg:hidden ${
+        className={`md:hidden fixed top-0 right-0 h-full w-64 bg-black p-6 flex flex-col space-y-4 transform transition-transform duration-300 z-50 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -71,7 +71,7 @@ export default function Header() {
       {/* Overlay */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/70 lg:hidden"
+          className="md:hidden fixed inset-0 bg-black/50 z-40"
           onClick={() => setOpen(false)}
         ></div>
       )}
