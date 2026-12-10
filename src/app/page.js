@@ -25,7 +25,7 @@ export default function Home() {
       {hasPlayed && (
         <section className="flex h-[calc(100vh-8rem)] flex-col items-center justify-center text-center p-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-white overflow-hidden">
           <img
-            src="/auxpoints.png"
+            src="/AUXPOINTS.png"
             alt="Logo aux points"
             className="mb-8 w-48 sm:w-56 md:w-64 mx-auto block"
           />
