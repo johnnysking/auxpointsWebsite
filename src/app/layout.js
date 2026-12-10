@@ -10,12 +10,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className="overflow-hidden bg-black">
-      <body className="antialiased bg-black overflow-hidden">
+    <html lang="fr" className="bg-black">
+      <body className="min-h-dvh bg-black antialiased">
         <AnimationProvider>
-          <div className="h-screen flex flex-col overflow-hidden bg-black">
+          <div className="flex min-h-dvh flex-col bg-black">
             <Header />
-            <main className="flex-1 flex items-center justify-center overflow-hidden bg-black">
+            <main className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-black">
               {children}
             </main>
             <Footer />
