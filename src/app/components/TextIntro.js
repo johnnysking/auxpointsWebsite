@@ -48,7 +48,7 @@ export default function TextIntro({
         onClick={onFinish}
         className="absolute top-4 left-4 text-white bg-gray-900 bg-opacity-50 px-3 py-1 rounded hover:bg-opacity-80 transition"
       >
-        Passer l'intro
+        Passer l’intro
       </button>
 
       <AnimatePresence>
