@@ -1,4 +1,4 @@
-name: Vérification du site
+name: Vérification et déploiement
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Installer et compiler
+  verify:
+    name: Vérifier et compiler
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
@@ -26,5 +26,41 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      - name: Vérifier le code
+        run: npm run lint
+
       - name: Compiler le site
         run: npm run build
+
+  deploy:
+    name: Déployer sur Koumbit
+    needs: verify
+    if: vars.KOUMBIT_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Générer le site statique
+        run: npm run build
+
+      - name: Synchroniser avec Koumbit par FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ftp.koumbit.net
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          state-name: .ftp-deploy-sync-state.json
