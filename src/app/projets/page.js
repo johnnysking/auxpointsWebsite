@@ -1,6 +1,6 @@
 export default function projets() {
   return (
-    <section className="flex-1 flex items-center justify-center overflow-hidden bg-black">
+    <section className="page-section flex items-center justify-center">
       <div className="page-copy">
         <div className="flex flex-col gap-6 mb-8">
           <a 
