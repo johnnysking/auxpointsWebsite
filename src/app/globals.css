@@ -123,12 +123,14 @@ body {
 }
 
 .page-copy {
+  box-sizing: border-box;
   color: white;
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.65;
   max-width: 46rem;
-  padding: 0;
+  padding: clamp(1.25rem, 5vw, 2rem);
   text-align: left;
+  width: min(100%, 46rem);
 }
 
 .page-copy h1 {
