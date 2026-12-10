@@ -42,24 +42,20 @@ export default function TextIntro({
   }, [isVisible, currentLine, lines.length, fadeDuration, pauseBetweenLines, onFinish]);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black text-white z-50 overflow-hidden p-8">
-      {/* Bouton "Passer l'intro" en haut à gauche */}
-      <button
-        onClick={onFinish}
-        className="absolute top-4 left-4 text-white bg-gray-900 bg-opacity-50 px-3 py-1 rounded hover:bg-opacity-80 transition"
-      >
-        Passer l’intro
-      </button>
-
+    <div
+      aria-live="polite"
+      className="intro-cinema fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-black p-8 text-white"
+    >
+      <div className="intro-cinema__frame" aria-hidden="true" />
       <AnimatePresence>
         {isVisible && currentLine < lines.length && (
           <motion.p
             key={currentLine}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
+            animate={{ opacity: [0, 0.96, 0.88], scale: [1.04, 1, 1.01], filter: ["blur(6px)", "blur(0px)", "blur(0px)"] }}
+            exit={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
             transition={{ duration: fadeDuration / 1000, ease: "easeInOut" }}
-            className={`${cormorantItalic.className} absolute text-3xl sm:text-5xl md:text-6xl text-center`}
+            className={`${cormorantItalic.className} intro-cinema__title absolute max-w-5xl text-center text-4xl leading-tight sm:text-6xl md:text-7xl`}
           >
             {lines[currentLine]}
           </motion.p>
