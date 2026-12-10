@@ -65,5 +65,6 @@ jobs:
           protocol: ftps
           security: strict
           local-dir: ./out/
+          server-dir: /www/auxpoints.com/
           state-name: .ftp-deploy-sync-state.json
 
