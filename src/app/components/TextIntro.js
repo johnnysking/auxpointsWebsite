@@ -46,7 +46,7 @@ export default function TextIntro({
       onAnimationComplete={() => {
         if (isOutro) onFinish();
       }}
-      className="intro-cinema fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-black p-8 text-white"
+      className="intro-cinema fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-black p-4 text-white sm:p-8"
     >
       <div className="intro-cinema__frame" aria-hidden="true" />
       <button
@@ -65,7 +65,7 @@ export default function TextIntro({
             animate={{ opacity: [0, 0.96, 0.88], scale: [1.04, 1, 1.01], filter: ["blur(6px)", "blur(0px)", "blur(0px)"] }}
             exit={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
             transition={{ duration: fadeDuration / 1000, ease: "easeInOut" }}
-            className="intro-cinema__title absolute max-w-5xl text-center text-4xl leading-tight sm:text-6xl md:text-7xl"
+            className="intro-cinema__title absolute max-w-[19ch] text-center text-3xl leading-[1.08] sm:max-w-5xl sm:text-6xl md:text-7xl"
           >
             {lines[currentLine]}
           </motion.p>
