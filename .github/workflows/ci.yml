@@ -35,7 +35,6 @@ jobs:
   deploy:
     name: Déployer sur Koumbit
     needs: verify
-    if: vars.KOUMBIT_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
