@@ -1,6 +1,6 @@
 export default function Galerie() {
   return (
-    <section className="flex-1 flex items-center justify-center overflow-hidden bg-black">
+    <section className="page-section flex items-center justify-center">
       <div className="page-copy">
         <p>
           La p’tite galerie s’offre comme un lieu d’atelier, de rencontre et de diffusion aux murs ouverts et vivants. 
