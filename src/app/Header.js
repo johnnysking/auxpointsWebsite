@@ -7,8 +7,8 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const { setHasPlayed } = useAnimation();
 
-  const skipIntro = () => {
-    setHasPlayed(true);
+  const handleNavigation = (href) => {
+    setHasPlayed(href !== "/");
     setOpen(false);
   };
 
@@ -16,7 +16,7 @@ export default function Header() {
     { href: "/", text: "Accueil" },
     { href: "/galerie", text: "la p'tite galerie" },
     { href: "/projets", text: "appel de projets" },
-    { href: "/artistes", text: "les artistes" },
+    { href: "/artistes", text: "programmation à venir" },
     // { href: "/serre", text: "la serre" },
     // { href: "/balcon", text: "le balcon" },
     { href: "/contact", text: "contact" },
@@ -25,14 +25,14 @@ export default function Header() {
   return (
     <header className="relative z-50 bg-black text-white">
       <div className="flex justify-between items-center p-6">
-        <Link href="/" className="brand-mark text-2xl font-bold" onClick={skipIntro}>
+        <Link href="/" className="brand-mark text-2xl font-bold" onClick={() => handleNavigation("/")}>
           Aux points
         </Link>
 
         {/* Nav desktop */}
         <nav className="hidden md:flex space-x-6">
           {links.map((link) => (
-            <Link key={link.text} href={link.href} className="hover:underline" onClick={skipIntro}>
+            <Link key={link.text} href={link.href} className="hover:underline" onClick={() => handleNavigation(link.href)}>
               {link.text}
             </Link>
           ))}
@@ -61,7 +61,7 @@ export default function Header() {
             key={link.text}
             href={link.href}
             className="hover:underline"
-            onClick={skipIntro}
+            onClick={() => handleNavigation(link.href)}
           >
             {link.text}
           </Link>
