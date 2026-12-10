@@ -31,6 +31,8 @@ jobs:
 
       - name: Compiler le site
         run: npm run build
+        env:
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
 
   deploy:
     name: Déployer sur Koumbit
@@ -51,6 +53,8 @@ jobs:
 
       - name: Générer le site statique
         run: npm run build
+        env:
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
 
       - name: Synchroniser avec Koumbit par FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
