@@ -55,7 +55,7 @@ export default function TextIntro({
         aria-label="Passer l’introduction"
         className="intro-cinema__skip"
       >
-        ⏭
+        <span aria-hidden="true">⏭︎</span>
       </button>
       <AnimatePresence>
         {isVisible && currentLine < lines.length && (
