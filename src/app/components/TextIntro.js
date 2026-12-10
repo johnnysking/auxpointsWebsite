@@ -1,14 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cormorant } from "next/font/google";
-
-const cormorantItalic = Cormorant({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: "italic",
-  display: "swap",
-});
 
 export default function TextIntro({
   lines,
@@ -55,7 +47,7 @@ export default function TextIntro({
             animate={{ opacity: [0, 0.96, 0.88], scale: [1.04, 1, 1.01], filter: ["blur(6px)", "blur(0px)", "blur(0px)"] }}
             exit={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
             transition={{ duration: fadeDuration / 1000, ease: "easeInOut" }}
-            className={`${cormorantItalic.className} intro-cinema__title absolute max-w-5xl text-center text-4xl leading-tight sm:text-6xl md:text-7xl`}
+            className="intro-cinema__title absolute max-w-5xl text-center text-4xl leading-tight sm:text-6xl md:text-7xl"
           >
             {lines[currentLine]}
           </motion.p>
