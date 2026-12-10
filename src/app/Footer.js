@@ -1,7 +1,7 @@
 export default function Footer({ className }) {
   return (
     <footer
-      className={`shrink-0 px-4 py-5 text-center text-xs leading-relaxed text-white sm:px-6 sm:text-sm ${className}`}
+      className={`p-6 text-center text-sm text-white bg-black ${className}`}
     >
       © Aux points. Tous droits réservés. Développé par{" "}
       <a
