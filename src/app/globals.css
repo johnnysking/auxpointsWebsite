@@ -159,6 +159,30 @@ body {
   margin-top: 1.5rem;
 }
 
+/* La p'tite galerie est la seule page longue : sur téléphone, son contenu
+   peut défiler dans son propre espace sans déverrouiller le reste du site. */
+@media (max-width: 639px) {
+  .galerie-page {
+    align-items: flex-start;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .galerie-copy {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 42rem;
+    padding: 1.25rem 1.25rem 2rem;
+    width: 100%;
+  }
+
+  .galerie-copy p + p {
+    margin-top: 1.2rem;
+  }
+}
+
 
 .brand-mark::before {
   bottom: -0.25rem;
