@@ -40,7 +40,7 @@ export default function Home() {
           </div>
 
           <div className="aux-cinema-home__credits">
-            <span className="aux-cinema-home__credit-mark" aria-hidden="true">✳</span>
+            <span className="aux-cinema-home__credit-mark" aria-hidden="true">✳︎</span>
             <p>
               aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,<br className="hidden md:block" />
               voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
