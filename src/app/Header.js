@@ -23,47 +23,47 @@ export default function Header() {
   ];
 
   return (
-    <header className="relative z-50 bg-black text-white">
-      <div className="flex justify-between items-center p-6">
-        <Link href="/" className="brand-mark text-2xl font-bold" onClick={handleNavigation}>
-          Aux points
+    <header className="site-chrome site-chrome--header relative z-50 bg-black text-white">
+      <div className="site-chrome__bar">
+        <Link href="/" className="site-chrome__brand brand-mark" onClick={handleNavigation}>
+          aux points
         </Link>
 
         {/* Nav desktop */}
-        <nav className="hidden md:flex space-x-6">
+        <nav className="site-chrome__nav hidden md:flex" aria-label="Navigation principale">
           {links.map((link) => (
-            <Link key={link.text} href={link.href} className="hover:underline" onClick={handleNavigation}>
-              {link.text}
+            <Link key={link.text} href={link.href} onClick={handleNavigation}>
+              <span aria-hidden="true">—</span>{link.text}
             </Link>
           ))}
         </nav>
 
         {/* Hamburger mobile */}
         <button
-          className="md:hidden flex flex-col gap-1"
+          className="site-chrome__menu md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
         >
-          <span className="w-6 h-0.5 bg-white block"></span>
-          <span className="w-6 h-0.5 bg-white block"></span>
-          <span className="w-6 h-0.5 bg-white block"></span>
+          <span>menu</span>
+          <i aria-hidden="true" />
         </button>
       </div>
 
       {/* Drawer mobile */}
       <div
-        className={`md:hidden fixed top-0 right-0 h-full w-64 bg-black p-6 flex flex-col space-y-4 transform transition-transform duration-300 z-50 ${
+        className={`site-chrome__drawer md:hidden fixed top-0 right-0 h-full w-72 bg-black flex flex-col transform transition-transform duration-300 z-50 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
+        <button className="site-chrome__drawer-close" onClick={() => setOpen(false)} aria-label="Fermer le menu">fermer <span aria-hidden="true">×</span></button>
         {links.map((link) => (
           <Link
             key={link.text}
             href={link.href}
-            className="hover:underline"
             onClick={handleNavigation}
           >
-            {link.text}
+            <span aria-hidden="true">—</span>{link.text}
           </Link>
         ))}
       </div>

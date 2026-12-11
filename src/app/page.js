@@ -23,17 +23,29 @@ export default function Home() {
       )}
 
       {hasPlayed && (
-        <section className="flex h-[calc(100vh-8rem)] flex-col items-center justify-center text-center p-8 text-lg sm:text-xl md:text-2xl leading-relaxed text-white overflow-hidden">
-          <img
-            src="/AUXPOINTS.png"
-            alt="Logo aux points"
-            className="mb-8 w-48 sm:w-56 md:w-64 mx-auto block"
-          />
+        <section className="aux-cinema-home" aria-label="Aux points">
+          <div className="aux-cinema-home__grain" aria-hidden="true" />
+          <span className="aux-cinema-home__corner aux-cinema-home__corner--tl" aria-hidden="true" />
+          <span className="aux-cinema-home__corner aux-cinema-home__corner--tr" aria-hidden="true" />
+          <span className="aux-cinema-home__corner aux-cinema-home__corner--bl" aria-hidden="true" />
+          <span className="aux-cinema-home__corner aux-cinema-home__corner--br" aria-hidden="true" />
 
-          <p>
-            aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,<br />
-            voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
-          </p>
+          <div className="aux-cinema-home__stage">
+            <span className="aux-cinema-home__beam" aria-hidden="true" />
+            <img
+              src="/AUXPOINTS-transparent.png"
+              alt="Logo aux points"
+              className="aux-cinema-home__logo"
+            />
+          </div>
+
+          <div className="aux-cinema-home__credits">
+            <span className="aux-cinema-home__credit-mark" aria-hidden="true">✳</span>
+            <p>
+              aux points est un collectif multidisciplinaire situé dans les Basses-Laurentides,<br className="hidden md:block" />
+              voué à l’exploration ainsi qu’à la rencontre artistique et culturelle.
+            </p>
+          </div>
         </section>
       )}
     </>
